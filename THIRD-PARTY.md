@@ -19,8 +19,9 @@ credit.
 - License: **MIT**
 - Used to convert compiled binary "MCB" `.json` files back into readable
   JSON, driven by schemas dumped from the Bedrock Dedicated Server. You clone
-  and build it locally (see the README). Version **0.2.1 or newer** is
-  required (earlier versions cannot convert crafting-catalog documents).
+  and build it locally (see the README). Version **0.2.4 or newer** is
+  required (earlier versions cannot load the schemas from BDS 1.27.0.20 and
+  newer).
 
 ## Format documentation
 

@@ -103,8 +103,9 @@ online; everything in this guide works without one.
     npm install; npm run build
     ```
 
-    (Adjust the paths if you used a different folder. Version 0.2.1 or newer
-    is required.)
+    (Adjust the paths if you used a different folder. Version 0.2.4 or newer
+    is required. The first time it runs, brax saves its settings file to
+    `.brax\schema-config.json` in your Windows user folder.)
 
 5. In GitHub Desktop: **File -> Add local repository** -> choose your tracking
    folder. If it offers to "create a repository" there, accept - that just
@@ -402,6 +403,7 @@ wrong "leaks" - the tools don't take the blame; the person posting does.
 | `brarchive-cli.exe not found`                                     | Step "One-time setup" #3 skipped                                                                                           | Put `brarchive-cli.exe` into `tools\`                                                                                               |
 | `MCB restore skipped: install brax ...`                           | brax not built, or no schema dumped                                                                                        | Redo one-time setup step 4 and workflow step 4                                                                                      |
 | A long `kept binary:` list                                        | Schema version older than the game version                                                                                 | Re-run `Dump-BdsSchema.ps1` with the correct version                                                                                |
+| `Duplicate schema $id: /SemVersion.json`, 0 files converted       | brax older than 0.2.4 cannot read the schemas from BDS 1.27.0.20 and newer                                                 | Update brax: in `tools\brax` run `git pull`, then `npm install; npm run build`, then re-run the extraction script                   |
 | `[missing-schema] ... No root schema found for payload key "X"`   | Mojang added a new compiled file type and BDS doesn't export its schema (or the converter doesn't recognize its title yet) | Nothing you did wrong. The file stays safely binary. Report it on the brarchive-extractor issue tracker with the exact warning text |
 | `git restore failed ... repository busy`                          | GitHub Desktop was scanning while the script ran                                                                           | Just re-run `.\tools\Extract-Brarchives.ps1` - it's safe to run repeatedly                                                          |
 | GitHub Desktop shows tens of thousands of changed files, all text | `.gitattributes` missing or renamed wrong                                                                                  | Restore it from `templates\`, then re-run the extraction script                                                                     |
