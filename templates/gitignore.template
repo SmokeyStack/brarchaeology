@@ -5,7 +5,7 @@
 # version history. They are re-downloadable and machine-specific, so they do
 # not belong in the repository.
 
-# Downloaded executables (brarchive-cli.exe, etc.)
+# Downloaded executables (brarchive.exe, etc.)
 tools/*.exe
 
 # The brarchive-extractor build (cloned + built locally)

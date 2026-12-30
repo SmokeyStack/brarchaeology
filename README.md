@@ -69,7 +69,7 @@ All of this is free. Install in this order.
 | **Git**                          | Records the history of your tracking folder. GitHub Desktop installs it for you.                              | Installed with GitHub Desktop                                                                                       |
 | **GitHub Desktop**               | A friendly window for Git: shows diffs, makes commits, no typing required.                                    | https://desktop.github.com                                                                                          |
 | **Node.js 20 or newer**          | A program-runner needed by the MCB-to-JSON converter.                                                         | https://nodejs.org (choose the LTS version)                                                                         |
-| **brarchive-cli**                | Unpacks `.brarchive` containers. A single `.exe`, no install.                                                 | https://github.com/bedrock-crustaceans/brarchive/releases - download `brarchive-cli-...-x86_64-pc-windows-msvc.zip` |
+| **brarchive**                    | Unpacks `.brarchive` containers. A single `.exe`, no install.                                                 | https://github.com/bedrock-crustaceans/brarchive/releases - download `brarchive-...-x86_64-pc-windows-msvc.zip`     |
 | **brarchive-extractor ("brax")** | Converts MCB binaries back to readable JSON.                                                                  | https://github.com/LPaicen/brarchive-extractor (setup steps below)                                                  |
 | **Agent Ransack**                | Searches for text inside files, including the game's program file. Used for verification.                     | https://www.mythicsoft.com/agentransack/                                                                            |
 
@@ -93,7 +93,8 @@ online; everything in this guide works without one.
     corrupts every image, sound, and archive file it touches. This is the
     single most important safety file in the workflow.
 
-3. Unzip `brarchive-cli.exe` into the `tools\` folder.
+3. Unzip `brarchive.exe` into the `tools\` folder. (Releases before v0.4.1
+   named it `brarchive-cli.exe`; the scripts accept either name.)
 4. Set up brax. Open PowerShell 7, then run these three lines one at a time
    (right-click to paste into PowerShell):
 
@@ -126,7 +127,7 @@ C:\minecraft-tracking\
 |   |--- Test-Repo.ps1
 |   |--- Report-Changes.ps1
 |   |--- Copy-GameExecutable.ps1
-|   |--- brarchive-cli.exe
+|   |--- brarchive.exe
 |   |--- brax\   (cloned and built)
 ```
 
@@ -400,7 +401,7 @@ wrong "leaks" - the tools don't take the blame; the person posting does.
 | ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
 | `Download failed (HTTP error)` in Dump-BdsSchema                  | Mojang hasn't published that BDS version yet, or a typo in the version                                                     | Double-check the version number; try again later; check https://www.minecraft.net/download/server/bedrock                           |
 | `BDS did not produce docs\json_schemas`                           | Antivirus/SmartScreen blocked `bedrock_server.exe`, or it crashed                                                          | Check the log path shown in the error; allow the file in your antivirus; re-run                                                     |
-| `brarchive-cli.exe not found`                                     | Step "One-time setup" #3 skipped                                                                                           | Put `brarchive-cli.exe` into `tools\`                                                                                               |
+| `brarchive.exe not found`                                         | Step "One-time setup" #3 skipped                                                                                           | Put `brarchive.exe` into `tools\`                                                                                                   |
 | `MCB restore skipped: install brax ...`                           | brax not built, or no schema dumped                                                                                        | Redo one-time setup step 4 and workflow step 4                                                                                      |
 | A long `kept binary:` list                                        | Schema version older than the game version                                                                                 | Re-run `Dump-BdsSchema.ps1` with the correct version                                                                                |
 | `Duplicate schema $id: /SemVersion.json`, 0 files converted       | brax older than 0.2.4 cannot read the schemas from BDS 1.27.0.20 and newer                                                 | Update brax: in `tools\brax` run `git pull`, then `npm install; npm run build`, then re-run the extraction script                   |
@@ -447,7 +448,7 @@ wrong "leaks" - the tools don't take the blame; the person posting does.
   disabled, or removed later. Executable strings especially are hints, not
   announcements. Confirm in-game where possible, and label speculation as
   speculation.
-- **Downloads:** only fetch brarchive-cli, brax, and BDS from the official
+- **Downloads:** only fetch brarchive, brax, and BDS from the official
   sources linked in this README. Treat any re-hosted copy as suspect.
 - **The unofficial tools can lag Mojang.** After a major format change,
   expect breakage and wait for tool updates rather than forcing partial

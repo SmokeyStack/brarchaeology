@@ -1,7 +1,7 @@
 <#
 .SYNOPSIS
 Decodes every .brarchive under __brarchive/ directories into its matching
-pack directory using brarchive-cli (bedrock-crustaceans/brarchive).
+pack directory using the brarchive CLI (bedrock-crustaceans/brarchive).
 
 .DESCRIPTION
 Intended workflow after a Preview update: VanillaFiles (wipe repo + robocopy
@@ -11,7 +11,7 @@ Mapping rule: <pack>\__brarchive\<rel>\<name>.brarchive -> <pack>\<rel>\<name>\
 
 Each archive is decoded separately into a fresh temp directory and the result
 is overlaid onto its destination with robocopy (no purge). Per-archive decode
-is deliberate: brarchive-cli refuses non-empty output directories and its -r
+is deliberate: the CLI refuses non-empty output directories and its -r
 mode collides with its own output on nested archives (parent decoded after
 child, e.g. cameras.brarchive after cameras/presets.brarchive).
 
@@ -38,8 +38,9 @@ Directory to scan for __brarchive directories. Defaults to the repository
 root (parent of tools\).
 
 .PARAMETER Cli
-Path to brarchive-cli.exe. Defaults to tools\brarchive-cli.exe next to this
-script.
+Path to the brarchive CLI. Defaults to tools\brarchive.exe next to this
+script (the name since v0.4.1), falling back to tools\brarchive-cli.exe
+(v0.4.0 and older).
 
 .PARAMETER Raw
 Decode without pretty-printing and skip the HEAD-restore and .gitattributes
@@ -58,15 +59,26 @@ simplest). Default 8.
 [CmdletBinding()]
 param(
     [string]$Root = (Split-Path $PSScriptRoot -Parent),
-    [string]$Cli = (Join-Path $PSScriptRoot 'brarchive-cli.exe'),
+    [string]$Cli,
     [switch]$Raw,
     [switch]$NoRestore,
     [ValidateRange(1, 32)][int]$ThrottleLimit = 8
 )
 
 $ErrorActionPreference = 'Stop'
-if (-not (Test-Path $Cli)) {
-    throw "brarchive-cli.exe not found at '$Cli'. Download it from https://github.com/bedrock-crustaceans/brarchive/releases and place it there."
+if (-not $Cli) {
+    # Upstream renamed brarchive-cli.exe to brarchive.exe in v0.4.1; the
+    # command line is unchanged, so accept either name (new one first).
+    $Cli = 'brarchive.exe', 'brarchive-cli.exe' |
+        ForEach-Object { Join-Path $PSScriptRoot $_ } |
+        Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } |
+        Select-Object -First 1
+    if (-not $Cli) {
+        throw "brarchive.exe not found in '$PSScriptRoot' (older releases named it brarchive-cli.exe - either name works). Download it from https://github.com/bedrock-crustaceans/brarchive/releases and place it there."
+    }
+}
+elseif (-not (Test-Path -LiteralPath $Cli -PathType Leaf)) {
+    throw "brarchive CLI not found at '$Cli'. Download it from https://github.com/bedrock-crustaceans/brarchive/releases and place it there."
 }
 
 if (-not $Raw -and -not ('MojangJsonFormat' -as [type])) {
